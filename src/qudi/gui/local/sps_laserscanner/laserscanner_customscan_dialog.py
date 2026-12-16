@@ -99,6 +99,7 @@ class LaserscannerCustomScanWidget(QtWidgets.QWidget):
             self._customscan_mode[4]: self.scan_trigger_layout,
             self._customscan_mode[5]: self.timetagger_writeintofile_layout,
             self._customscan_mode[6]: self.dp832_layout,
+            self._customscan_mode[7]: self.lts300_layout,
         }
         for n, mode in enumerate(self._current_modes):
             value = self._customscan_mode[mode]
@@ -535,6 +536,56 @@ class LaserscannerCustomScanWidget(QtWidgets.QWidget):
 
         return dp_groupbox
 
+    def lts300_layout(self):
+        # mode num
+        modenum = 7
+
+        font = QtGui.QFont()
+        font.setBold(True)  
+
+        # measurements_per_action_layout
+        lts_setting_layout = QtWidgets.QHBoxLayout()
+        label = QtWidgets.QLabel('Measurements per action')
+        lts_setting_layout.addWidget(label)
+        self.lts_measurements_per_action_lineedit = QtWidgets.QLineEdit()
+        self.lts_measurements_per_action_lineedit.setText('{0}'.format(self._params[modenum]['measurements_per_action']))
+        self.lts_measurements_per_action_lineedit.editingFinished.connect(lambda: self.lts_measurements_per_action_changed(modenum)) # Use lambda if you have some arguements for the function
+        lts_setting_layout.addWidget(self.lts_measurements_per_action_lineedit)
+
+        label = QtWidgets.QLabel('start_mm')
+        lts_setting_layout.addWidget(label)
+        self.lts_start_lineedit = QtWidgets.QLineEdit()
+        self.lts_start_lineedit.setText('{0}'.format(self._params[modenum]['start_mm']))
+        self.lts_start_lineedit.editingFinished.connect(lambda: self.lts_start_changed(modenum))
+        lts_setting_layout.addWidget(self.lts_start_lineedit)
+
+
+        label = QtWidgets.QLabel('step_mm')
+        lts_setting_layout.addWidget(label)
+        self.lts_step_lineedit = QtWidgets.QLineEdit()
+        self.lts_step_lineedit.setText('{0}'.format(self._params[modenum]['step_mm']))
+        self.lts_step_lineedit.editingFinished.connect(lambda: self.lts_step_changed(modenum))
+        lts_setting_layout.addWidget(self.lts_step_lineedit)
+
+
+        # delete button
+        lts_delete_button_layout = QtWidgets.QHBoxLayout()
+        delete_button = QtWidgets.QPushButton('Delete')
+        delete_button.setCheckable(True)
+        delete_button.clicked.connect(self.customscan_delete)
+        lts_delete_button_layout.addWidget(delete_button)
+
+        lts_layout = QtWidgets.QGridLayout()
+        lts_layout.addLayout(lts_setting_layout, 0, 0, 1, 6)
+        lts_layout.addLayout(lts_delete_button_layout, 1, 0, 1, 1)
+
+        value = self._customscan_mode[modenum]
+        lts_groupbox = QtWidgets.QGroupBox(value)
+        lts_groupbox.setLayout(lts_layout)
+        self._customscan_del_button_hashmap[delete_button] = {'mode':modenum, 'groupbox': lts_groupbox}
+
+        return lts_groupbox
+
     def customscan_delete(self):
         mode = self._customscan_del_button_hashmap[self.sender()]['mode']
         groupbox = self._customscan_del_button_hashmap[self.sender()]['groupbox']
@@ -633,7 +684,14 @@ class LaserscannerCustomScanWidget(QtWidgets.QWidget):
     def dp_delay_changed(self, modenum):
         self._params[modenum]['delay'] = str(self.dp_delay_lineedit .text())
 
+    def lts_measurements_per_action_changed(self, modenum):
+        self._params[modenum]['measurements_per_action'] = int(self.lts_measurements_per_action_lineedit.text())
 
+    def lts_start_changed(self, modenum):
+        self._params[modenum]['start_mm'] = str(self.lts_start_lineedit .text())
+
+    def lts_step_changed(self, modenum):
+        self._params[modenum]['step_mm'] = str(self.lts_step_lineedit .text())
 
     def deleteItemsOfLayout(self, layout):
         """
