@@ -456,7 +456,7 @@ class LaserscannerCustomScanWidget(QtWidgets.QWidget):
 
     def timetagger_writeintofile_layout(self):
         # mode num
-        modenum = 5
+        modenum = self._customscan_mode.index('timetagger writeintofile')
 
         font = QtGui.QFont()
         font.setBold(True)  
@@ -497,7 +497,7 @@ class LaserscannerCustomScanWidget(QtWidgets.QWidget):
     
     def dp832_layout(self):
         # mode num
-        modenum = 6
+        modenum = self._customscan_mode.index('dp832')
 
         font = QtGui.QFont()
         font.setBold(True)  
@@ -538,7 +538,7 @@ class LaserscannerCustomScanWidget(QtWidgets.QWidget):
 
     def lts300_layout(self):
         # mode num
-        modenum = 7
+        modenum = self._customscan_mode.index('lts300')
 
         font = QtGui.QFont()
         font.setBold(True)  
