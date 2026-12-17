@@ -92,14 +92,14 @@ class LaserscannerCustomScanWidget(QtWidgets.QWidget):
         self.deleteItemsOfLayout(self.dynamic_layout)
         self._customscan_del_button_hashmap = dict()
         func_map = {
-            self._customscan_mode[0]: self.step_motor_layout,
-            self._customscan_mode[1]: self.power_record_layout,
-            self._customscan_mode[2]: self.EIT_layout,
-            self._customscan_mode[3]: self.stark_shift_scan_layout,
-            self._customscan_mode[4]: self.scan_trigger_layout,
-            self._customscan_mode[5]: self.timetagger_writeintofile_layout,
-            self._customscan_mode[6]: self.dp832_layout,
-            self._customscan_mode[7]: self.lts300_layout,
+            'step motor': self.step_motor_layout,
+            'power record': self.power_record_layout,
+            'EIT': self.EIT_layout,
+            'stark shift scan': self.stark_shift_scan_layout,
+            'scan trigger': self.scan_trigger_layout,
+            'dp832': self.dp832_layout,
+            'lts300': self.lts300_layout,
+            'timetagger writeintofile': self.timetagger_writeintofile_layout,
         }
         for n, mode in enumerate(self._current_modes):
             value = self._customscan_mode[mode]
